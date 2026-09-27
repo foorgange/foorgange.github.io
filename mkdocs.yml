@@ -1,0 +1,298 @@
+# 网站主要配置
+site_name: Snowfoootball's Site         # 网站标题，显示在浏览器标签页和导航栏
+site_author: LiNian              # 网站作者，用于元数据
+site_url: https://foorgange.github.io/ # 网站的 canonical URL，用于 SEO 和社交分享
+site_description: 李年的个人网站 # 网站描述，用于搜索引擎元数据
+
+# 代码仓库信息 (可选，用于在网站上显示仓库链接)
+repo_url: https://github.com/foorgange/foorgange.github.io.git # 仓库的 URL
+repo_name: My-repo        # 在网站上显示的仓库名称
+
+# 版权信息，显示在页脚
+copyright: Copyright &copy; 2025 LiNian
+
+# 主题配置
+theme:
+  name: material                 # 使用 Material for MkDocs 主题
+  language: zh                   # 网站语言设置为中文 (影响主题内置文本，如 "上一页"、"下一页")
+  custom_dir: overrides          # 自定义主题文件目录，MkDocs将在此目录下查找覆盖默认主题的文件
+                                 # 例如 overrides/main.html 会覆盖主题的 main.html
+                                 # overrides/css/extra.css (如果在 extra_css 中配置为 css/extra.css) 会被加载
+
+  # 主题功能特性开关 (features)
+  # 更多特性请查阅 Material for MkDocs 官方文档
+  features:
+    - content.code.annotate      # 启用代码块注释功能 (在代码块上方添加可点击的注释标记)
+    - content.code.copy          # 启用代码块一键复制按钮
+    - content.code.select        # 启用代码块一键全选按钮 (通常与复制按钮一起出现)
+    - content.footnote.tooltips  # 启用脚注的悬浮提示效果
+    - content.tabs.link          # 启用内容选项卡之间的链接锚点
+    - header.autohide            # 向下滚动页面时自动隐藏顶部导航栏，向上滚动时显示
+    - navigation.tracking        # 在导航栏中高亮显示当前页面的路径
+    - navigation.tabs            # 使用顶部标签页作为一级导航 (如果导航层级较深)
+    - navigation.top             # 显示 "返回顶部" 按钮
+    - navigation.path            # 在页面顶部显示面包屑导航路径
+    - navigation.indexes         # 为包含子页面的目录页自动生成索引列表
+    - search.highlight           # 在搜索结果中高亮显示匹配的关键词
+    - search.share               # 允许分享搜索结果链接
+    - search.suggest             # 在搜索框输入时提供搜索建议
+    - toc.follow                 # 页面滚动时，右侧目录 (TOC) 自动跟随高亮当前章节
+
+  # 调色板配置 (日间/夜间模式)
+  palette:
+    # 日间模式配置
+    - media: "(prefers-color-scheme: light)" # 当用户系统偏好为亮色主题时应用
+      scheme: default                        # 使用主题的默认 (亮色) 配色方案
+      primary: white                         # 主色调 (如顶部导航栏背景) 设置为白色
+      accent: indigo                         # 强调色 (如链接、按钮) 设置为靛蓝色
+      toggle:                                # 切换日夜模式按钮的配置
+        icon: material/weather-sunny       # 日间模式切换按钮图标
+        name: light mode                   # 鼠标悬浮在按钮上时显示的名称
+        
+    # 夜间模式配置
+    - media: "(prefers-color-scheme: dark)"  # 当用户系统偏好为暗色主题时应用
+      scheme: slate                          # 使用主题的 slate (暗色) 配色方案
+      primary: black                         # 主色调设置为黑色
+      accent: indigo                         # 强调色保持为靛蓝色
+      toggle:
+        icon: material/weather-night        # 夜间模式切换按钮图标
+        name: dark mode                    # 鼠标悬浮提示
+
+  # 字体配置
+  font:
+    text: JetBrains Mono             # (通常在 custom.css 中会被覆盖)
+
+  # 网站图标配置
+  favicon: img/favoricon.jpg                             # 指向网站 favicon.ico 或 .jpg 文件的路径 (相对于 docs 目录)
+                                       # 例如: img/favicon.png
+
+  # 主题内置图标配置
+  icon:
+    logo: material/jellyfish         # 导航栏左上角显示的 Logo 图标
+    repo: fontawesome/brands/git-alt   # 代码仓库链接旁边显示的图标
+    edit: material/pencil              # "编辑此页" 按钮图标 (如果启用)
+
+  # 自定义静态模板
+  static_templates:
+    - 404.html                         # 指定自定义 404 错误页面的 HTML 文件名 (应放置在 custom_dir 或主题的默认位置)
+
+# MkDocs 插件配置
+plugins:
+  - callouts                         # 启用 callouts 插件 (类似于 admonition，但可能有不同样式或功能)
+                                     # 需要安装 `pip install mkdocs-callouts`
+  - glightbox:                       # 启用 glightbox 图片灯箱插件，点击图片可放大显示
+                                     # 需要安装 `pip install mkdocs-glightbox`
+      width: 80%                     # 灯箱宽度为视口的 80%
+  - git-revision-date-localized:     # 显示页面最后修改时间 (基于 Git 提交历史)
+                                     # 需要安装 `pip install mkdocs-git-revision-date-localized-plugin`
+      type: datetime                 # 显示完整的日期和时间
+      timezone: Asia/Shanghai        # 设置时区为上海
+      enable_creation_date: false    # 不显示页面创建日期，只显示最后更新时间
+      exclude:                       # 排除以下页面的日期显示（原先写的是别的项目路径，实际不存在，
+                                     # 导致索引页仍显示"最后更新"；此处改为本站真实路径）
+        - index.md
+        - 技术学习/index.md
+        - 文学作品/index.md
+        - 日周记总结/index.md
+        - About/index.md
+        
+  - minify:                          # 压缩 HTML 文件以减小体积
+                                     # 需要安装 `pip install mkdocs-minify-plugin`
+      minify_html: true              # 启用 HTML 压缩
+  - search                           # 启用 MkDocs 内置的客户端搜索功能 (若使用 material 主题，通常已包含更强搜索)
+  - statistics:                      # 在页面上显示统计信息，如字数、预计阅读时长
+                                     # 需要安装 `pip install mkdocs-statistics`
+      words_per_minute: 200          # 设置平均每分钟阅读字数，用于计算阅读时长
+
+# Python Markdown 扩展配置
+markdown_extensions:
+  - abbr                             # 启用缩写定义 (例如: HTML)
+  - admonition                       # 启用提示块 (如 Note, Warning, Tip 等)
+  - attr_list                        # 允许为 Markdown 元素添加 HTML 属性 (例如: {#id .class})
+  - footnotes                        # 启用脚注功能 (例如: [^1])
+  - meta                             # 允许在 Markdown 文件顶部定义元数据 (YAML front matter)
+  - md_in_html                       # 允许在 HTML 块中嵌套 Markdown 内容
+  - nl2br                            # 将 Markdown 中的换行符转换成 HTML 的 <br> 标签 (自动换行)
+  
+  # 数学公式支持 (Pymdownx 扩展)
+  - pymdownx.arithmatex:             # 启用 MathJax 或 KaTeX 来渲染 LaTeX 数学公式
+      generic: true                  # 使用通用模式，通常与 MathJax 配合
+  
+  # Pymdownx 扩展集 (提供更多 Markdown 语法增强)
+  - pymdownx.caret                   # 启用上标 (例如: H^2O)
+  - pymdownx.critic                  # 启用文本批注标记 (例如: {++added++} {--removed--})
+  - pymdownx.details                 # 启用可折叠的详情块 (类似于 HTML <details>)
+  - pymdownx.emoji:                  # 启用 Emoji 表情符号 (例如: :smile:)
+      emoji_index: !!python/name:material.extensions.emoji.twemoji # 使用 Twemoji 作为 Emoji 索引
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg   # 将 Emoji 渲染为 SVG 图像
+      options:
+        custom_icons:                # 自定义 Emoji 图标目录
+          - overrides/.icons         # 指向 overrides/.icons 目录，可放置自定义 SVG 图标
+  
+  - pymdownx.highlight:              # 启用代码块语法高亮 (基于 Pygments)
+      anchor_linenums: true            # 为代码块的行号添加锚点链接
+      auto_title: true                 # 自动在代码块上方显示编程语言名称
+      linenums: true                   # 显示代码块行号
+      linenums_style: pymdownx-inline  # 行号样式 (内联)
+      line_spans: __span               # 用于行高亮的 span 元素的 ID 前缀
+      pygments_lang_class: true        # 为代码块添加语言特定的 CSS 类 (例如: .language-python)
+  
+  - pymdownx.inlinehilite            # 启用行内代码语法高亮
+  - pymdownx.keys                    # 启用键盘按键样式 (例如: ++ctrl+alt+delete++)
+  - pymdownx.mark                    # 启用文本高亮标记 (例如: ==highlighted==)
+  - pymdownx.magiclink               # 自动将 URL 和邮箱地址转换为链接
+  - pymdownx.saneheaders             # 使标题生成更规范的 ID
+  - pymdownx.snippets                # 允许从其他文件插入内容片段
+  - pymdownx.smartsymbols            # 将特定字符序列转换为智能符号 (例如: --- 变破折号，... 变省略号)
+  - pymdownx.superfences:            # 增强版代码块，允许嵌套和自定义围栏
+      custom_fences:
+        - name: mermaid                # 定义名为 mermaid 的自定义围址
+          class: mermaid               # 为其生成的 HTML 添加 mermaid 类 (用于 Mermaid.js 初始化)
+          format: !!python/name:pymdownx.superfences.fence_code_format # 指定处理函数
+  
+  - pymdownx.tasklist:               # 启用任务列表 (例如: - [x] Done, - [ ] Todo)
+      custom_checkbox: true          # 使用自定义复选框样式 (通常与主题或 custom.css 配合)
+  
+  - pymdownx.tabbed:                 # 启用内容选项卡 (Tabbed content)
+      alternate_style: true          # 使用备用样式
+      slugify: !!python/object/apply:pymdownx.slugs.slugify # 用于生成选项卡 ID 的 slugify 函数
+        kwds:
+          case: lower                 # 将 ID 转为小写
+  
+  - pymdownx.tilde                   # 启用删除线 (例如: ~~deleted~~)
+  - sane_lists                       # 使列表渲染更规范
+  - tables                           # 启用 Markdown 表格语法
+  - toc:                             # 目录生成 (Table of Contents)
+      permalink: true                  # 为标题添加永久链接锚点 (通常是一个 # 图标)
+      toc_depth: 4                   # 目录显示的标题层级深度 (例如, 1-4级标题 H1-H4)
+
+# 额外加载的 CSS 文件
+# 路径相对于 custom_dir (即 overrides 目录) 或 docs 目录 (如果 custom_dir 未定义或文件不在 custom_dir)
+# 当 custom_dir: overrides 设置时, css/custom.css 指向 overrides/css/custom.css
+extra_css:
+  - css/custom.css                 # 自定义全局样式
+  - css/card.css                   # 卡片组件样式
+  - css/flink.css                  # 友链样式
+  - css/tasklist.css               # 自定义任务列表样式
+  # 说明：原先此处从 gcore.jsdelivr.net 引入两个霞鹜文楷 webfont 样式表（站点从未使用它们渲染任何文字，
+  # 且它们同样声明 "LXGW WenKai" 家族名、加载顺序在 custom.css 之后，会把首页标题的自托管子集覆盖掉；
+  # gcore 在国内多数网络不可达，导致标题静默回退到系统字体）。现改为 overrides/fonts/ 下自托管 8.7KB 子集。
+
+# 额外数据，可用于模板或插件
+extra:
+  social:                            # 社交链接配置，通常在主题中用于显示社交图标链接
+    - icon: fontawesome/brands/qq   # 图标路径或 FontAwesome 类名 (需要主题支持)
+      link: /img/qq.png              # 链接地址 (此处是本地图片，可能用于显示QQ二维码)
+      name: contact with me!           # 鼠标悬浮提示或链接文字
+
+    - icon: csdn-logo
+      link: https://blog.csdn.net/snowfoootball?spm=1000.2115.3001.5343      
+      name: visit my csdn blog!
+
+    - icon: bili
+      link: https://space.bilibi.com/127112?spm_id_m=333.07.0.0
+      name: visit my bilibili space!
+
+# 导航栏配置
+# 定义网站的页面结构和导航顺序
+nav:
+  - Home: index.md             
+  - 技术学习: 
+      - 概览: 技术学习/index.md
+      - 算法:
+          - 技术学习/算法/vector.md
+          - 技术学习/算法/multiset.md
+          - 技术学习/算法/java算法模板.md
+          - 技术学习/算法/拓扑排序.md
+          - 技术学习/算法/二分.md
+          - 技术学习/算法/算竞常用 C++ STL 用法.md
+          - 技术学习/算法/牛客周赛 Round 93题解（个人向A-E）.md
+          - 2025 蓝桥杯国B 部分题解: 技术学习/算法/2025 蓝桥杯国B 部分题解.md/2025 蓝桥杯国B 部分题解.md
+          - 牛客小白月赛118 A-C 题解: 技术学习/算法/牛客小白月赛118 A-C 题解.md/牛客小白月赛118 A-C 题解.md
+          - ACM板子总结: 技术学习/算法/ACM板子总结.md/ACM板子总结.md
+          - 基础数据结构合集: 技术学习/算法/基础数据结构合集.md/基础数据结构合集.md
+          - 暑期集训: 技术学习/算法/暑期集训.md/暑期集训.md
+      - 前后端:
+          - 技术学习/前后端/Vue入门.md
+          - 技术学习/前后端/js入门.md
+          - 技术学习/前后端/java高级：自定义注解，反射和动态代理.md
+          - 技术学习/前后端/vue目录架构.md
+          - 技术学习/前后端/深入浅出理解 IOC（控制反转）与 DI（依赖注入）.md
+          - 技术学习/前后端/从 Javase 到 JavaWeb（学完javase基础之后你该继续学什么？）.md
+          - 技术学习/前后端/从 Spring Boot 到 Django —— 后端开发技术类比学习.md
+          - 技术学习/前后端/前后端分离项目中的跨域问题全解：以 Vue + Spring Boot 为例.md
+          - 技术学习/前后端/前后端是怎么对接起来的？（ Vue 与 Spring Boot）.md
+          - 自用项目模拟面经50问学习: 技术学习/前后端/自用项目模拟面经50问学习.md
+          - java面向对象进阶: 技术学习/前后端/java面向对象进阶.md
+      - 人工智能:
+          - 技术学习/人工智能/一套基础的大模型训练命令解析.md
+          - 技术学习/人工智能/拒绝繁琐概念 _ 零基础基于pytorch手写构建一个神经网络.md
+          - yolov8和yolov11入门: 技术学习/人工智能/yolov8和yolov11入门.md/yolov8和yolov11入门.md
+          - Windows系统上本地部署dify并接入ollama大模型: 技术学习/人工智能/Windows系统上本地部署dify并接入ollama大模型.md
+          - SED项目复现学习实录: 技术学习/人工智能/SED项目复现学习实录.md/SED项目复现学习实录.md
+          - 泰山第一次培训：python数据处理: 技术学习/人工智能/泰山第一次培训：python数据处理.md/泰山第一次培训：python数据处理.md
+          - 泰山第二次培训：ResNet图像分类: 技术学习/人工智能/泰山第二次培训：ResNet图像分类.md/泰山第二次培训：ResNet图像分类.md
+          - 泰山第二次培训：UNet图像分割: 技术学习/人工智能/泰山第二次培训：UNet图像分割.md/泰山第二次培训：UNet图像分割.md
+          - 泰山第二次培训：pytorch与pytorch lightning的学习: 技术学习/人工智能/泰山第二次培训：pytorch与pytorch lightning的学习.md
+      - 其它:
+          - 技术学习/其它/CSDN标签名词大扫盲.md
+          - 技术学习/其它/GDScript快速入门（适合有其它编程语言基础）.md
+          - 技术学习/其它/github ssh方式推送代码.md
+          - 技术学习/其它/只会git push？——git团队协作进阶.md
+          - 技术学习/其它/通过命令行操作把 本地IDE 项目上传到 GitHub（小白版）.md
+          - 技术学习/其它/快速使用 Mermaid 语法在 draw.io 中绘制流程图与 ER 图.md
+          - 技术学习/其它/（自用）Linux 常用命令自查文档.md
+          - 技术学习/其它/（自用）PowerShell常用命令自查文档.md
+          - 技术学习/其它/（自用）cmd常用命令自查文档.md
+          - 彻底解决docker代理配置与无法拉取镜像问题: 技术学习/其它/彻底解决docker代理配置与无法拉取镜像问题.md/彻底解决docker代理配置与无法拉取镜像问题.md
+          - Astrbot 好感度插件推荐：EmotionAI Pro: 技术学习/其它/Astrbot 好感度插件推荐：EmotionAI Pro.md/Astrbot 好感度插件推荐：EmotionAI Pro.md
+          - 在vs code里使用deepseek harness：我做的插件又更新啦！: 技术学习/其它/在vs code里使用deepseek harness：我做的插件又更新啦！.md/在vs code里使用deepseek harness：我做的插件又更新啦！.md
+          - ssh远程连接服务器教程: 技术学习/其它/ssh远程连接服务器教程.md/ssh远程连接服务器教程.md
+          - Windows ↔ Linux 常用快捷键速查及宝塔服务器端常用操作: 技术学习/其它/Windows ↔ Linux 常用快捷键速查及宝塔服务器端常用操作.md
+          - fork的仓库怎么使用git rebase与git merge同步上游仓库的更新及解决冲突问题的总结: 技术学习/其它/fork的仓库怎么使用git rebase与git merge同步上游仓库的更新及解决冲突问题的总结.md
+  - 文学作品:
+      - 概览: 文学作品/index.md
+      - 小说: 
+          - 兼 爱: 文学作品/小说/兼 爱.md
+          - 谍变: 文学作品/小说/谍变.md
+          - 阿成正传: 文学作品/小说/阿成正传.md
+      - 散文、闲谈: 
+          - 悼念叶嘉莹先生: 文学作品/散文、闲谈/悼念叶嘉莹先生.md
+          - 第二次读完飞鸟集: 文学作品/散文、闲谈/第二次读完飞鸟集.md
+      - 诗词古文: 
+          - 仿史记.赵联回列传: 文学作品/诗词古文/仿史记.赵联回列传.md
+          - 仿诗经 · 作韵予友: 文学作品/诗词古文/仿诗经 · 作韵予友.md
+          - 十六字令: 文学作品/诗词古文/十六字令.md
+          - 咏世: 文学作品/诗词古文/咏世.md
+          - 咏情: 文学作品/诗词古文/咏情.md
+          - 少年游 · 作韵诵友人生辰: 文学作品/诗词古文/少年游 · 作韵诵友人生辰.md
+          - 少年游·欲寻秋雨覆新春: 文学作品/诗词古文/少年游·欲寻秋雨覆新春.md
+          - 念奴娇 · 白日梦: 文学作品/诗词古文/念奴娇 · 白日梦.md
+          - 成长: 文学作品/诗词古文/成长.md
+          - 新生 · 赠友: 文学作品/诗词古文/新生 · 赠友.md
+          - 昔人: 文学作品/诗词古文/昔人.md
+          - 水调歌头·记梦: 文学作品/诗词古文/水调歌头·记梦.md
+          - 浣溪沙·兴逸壮思觅蜃楼: 文学作品/诗词古文/浣溪沙·兴逸壮思觅蜃楼.md
+          - 满江红 · 如厕有感: 文学作品/诗词古文/满江红 · 如厕有感.md
+          - 漠河春觉: 文学作品/诗词古文/漠河春觉.md
+          - 热坟: 文学作品/诗词古文/热坟.md
+          - 癸卯季春失意漫兴题诗: 文学作品/诗词古文/癸卯季春失意漫兴题诗.md
+          - 破阵子·春: 文学作品/诗词古文/破阵子·春.md
+          - 红烛: 文学作品/诗词古文/红烛.md
+          - 荒冢: 文学作品/诗词古文/荒冢.md
+          - 过 考 论: 文学作品/诗词古文/过 考 论.md
+  - 日周记总结: 
+      - 概览: 日周记总结/index.md
+      - 大一寒假springboot学习第一周周报: 日周记总结/寒假springboot学习第一周周报.md/寒假springboot学习第一周周报.md
+      - 大一寒假springboot学习第二周周报: 日周记总结/第二周周报.md/寒假springboot学习第二周周报.md
+      - 大一寒假springboot学习第四周周报: 日周记总结/第四周周报.md/寒假springboot学习第四周周报.md
+  - About: About/index.md
+
+# 额外加载的 JavaScript 文件
+# 路径规则同 extra_css
+extra_javascript:
+  - js/mathjax.js                  # MathJax 按需加载器（仅公式页加载，替代原全站加载 + 已废弃的 polyfill.io）
+  - js/extra.js                    # Sakura falling effect
+  - js/perf.js                     # 性能优化：首屏外图片懒加载 + 宽表格横向滚动容器
+  - js/cursor-fx.js                # 蔚蓝档案风格点击特效/光标拖尾（仅桌面端启用，库自托管）
+  - https://cn.vercount.one/js     # 外部 JS (可能是网站统计脚本)
