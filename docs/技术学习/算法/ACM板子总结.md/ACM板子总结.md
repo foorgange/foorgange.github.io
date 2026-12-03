@@ -110,7 +110,7 @@ int bsearch_2(int l, int r)
 
 ### 浮点数二分答案法模板
 
-```cppbool
+```cpp
 double bsearch_3(double l, double r)
 {
     const double eps = 1e-6;   // eps 表示精度，取决于题目对精度的要求(1e-的这个数要比要求的有效位数大2)

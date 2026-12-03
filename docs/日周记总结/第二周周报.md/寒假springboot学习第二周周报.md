@@ -6,7 +6,7 @@ Day 1
 
 开会，确定本周学习内容，首次创建springboot项目
 
-![屏幕截图 2025-01-20 223906](assets/屏幕截图%202025-01-20%20223906-20250120223939-yotatax.png)
+![屏幕截图 2025-01-20 223906](assets/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202025-01-20%20223906-20250120223939-yotatax.webp)
 
 ‍
 
@@ -32,7 +32,7 @@ Day 2
 
 ![屏幕截图 2025-01-21 135734](assets/屏幕截图%202025-01-21%20135734-20250121222548-tlupkiy.png)
 
-![屏幕截图 2025-01-21 135749](assets/屏幕截图%202025-01-21%20135749-20250121222629-pya8jxm.png)
+![屏幕截图 2025-01-21 135749](assets/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202025-01-21%20135749-20250121222629-pya8jxm.webp)
 
 **springboot第一个helloworld项目**
 
@@ -42,7 +42,7 @@ Day 2
 
 **javaweb实现自己给自己发一个邮件**
 
-```undefined
+```java
 package com.itheima.springbootconfigfile.pojo;
 
 import org.springframework.beans.factory.annotation.Value;
@@ -116,7 +116,7 @@ public class EmailProperties {
 
 ![屏幕截图 2025-01-21 164027](assets/屏幕截图%202025-01-21%20164027-20250121222752-5fnhk8d.png)
 
-```undefined
+```java
 package com.itheima.springbootconfigfile.controller;
 
 import com.itheima.springbootconfigfile.pojo.EmailProperties;
@@ -136,7 +136,7 @@ public class EmailController {
     @RequestMapping("/send")
     public Boolean send(){
         //收件人信箱
-        String to = "your_email@qq.com";
+        String to = "recipient@example.com";
         //邮件标题
         String title = "测试邮件";
         //邮件正文
@@ -152,11 +152,11 @@ public class EmailController {
 
 ![屏幕截图 2025-01-21 165208](assets/屏幕截图%202025-01-21%20165208-20250121222752-yajc1bv.png)
 
-```undefined
+```yaml
 #发件人相关的信息
 email:
   user: your_email@qq.com
-  code: your_auth_code
+  code: your_smtp_auth_code
   host: smtp.qq.com
   auth: true
 
@@ -187,7 +187,7 @@ spring:
 
 ![屏幕截图 2025-01-21 173326](assets/屏幕截图%202025-01-21%20173326-20250121222752-slarafj.png)
 
-```undefined
+```java
 package com.itheima.springbootmybatis.pojo;
 
 public class User {
@@ -265,7 +265,7 @@ public class User {
 
 ![屏幕截图 2025-01-21 173932](assets/屏幕截图%202025-01-21%20173932-20250121222752-8q6cg57.png)
 
-```undefined
+```java
 package com.itheima.controller;
 
 import com.itheima.springbootmybatis.pojo.User;
@@ -307,7 +307,7 @@ public class UserController {
 
 ![屏幕截图 2025-01-21 214645](assets/屏幕截图%202025-01-21%20214645-20250121222752-yzitrzc.png)
 
-```undefined
+```xml
 <dependency>
             <groupId>cn.itcast</groupId>
             <artifactId>common-pojo</artifactId>
@@ -357,7 +357,7 @@ Day 3
 
 **控制台正常输出，说明bean对象注入成功。**
 
-```undefined
+```java
 package com.itheima.config;
 
 import org.springframework.context.annotation.ImportSelector;
@@ -408,7 +408,7 @@ public class CommonImportSelector implements ImportSelector {
 
 	**查询了解相关知识**
 
-```undefined
+```java
  //如果配置文件中配置了指定的信息,则注入,否则不注入
     @ConditionalOnProperty(prefix = "country",name = {"name","system"})
 //如果ioc容器中不存在Country,则注入Province,否则不注入
@@ -425,7 +425,7 @@ public class CommonImportSelector implements ImportSelector {
 
 		
 
-```undefined
+```java
 package com.itheima.config;
 
 import org.apache.ibatis.annotations.Mapper;
@@ -594,9 +594,9 @@ public class MyBatisAutoConfig {
 
 ‍
 
-![屏幕截图 2025-01-22 164411](assets/屏幕截图%202025-01-22%20164411-20250122164423-qata8a3.png)
+![屏幕截图 2025-01-22 164411](assets/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202025-01-22%20164411-20250122164423-qata8a3.webp)
 
-```undefined
+```java
 package itheima.pojo;
 
 
@@ -632,7 +632,7 @@ public class Result<T> {
 
 ![屏幕截图 2025-01-22 173006](assets/屏幕截图%202025-01-22%20173006-20250122173032-c10z2jb.png)
 
-![屏幕截图 2025-01-22 173015](assets/屏幕截图%202025-01-22%20173015-20250122173038-42jk560.png)
+![屏幕截图 2025-01-22 173015](assets/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202025-01-22%20173015-20250122173038-42jk560.webp)
 
 ![屏幕截图 2025-01-22 173021](assets/屏幕截图%202025-01-22%20173021-20250122173045-tn32s3c.png)
 
@@ -644,7 +644,7 @@ public class Result<T> {
 
 **测试成功**
 
-```undefined
+```java
 package itheima.exception;
 
 import itheima.pojo.Result;
@@ -666,11 +666,11 @@ public class GlobalExceptionHandler {
 
 **异常处理**
 
-![屏幕截图 2025-01-22 194921](assets/屏幕截图%202025-01-22%20194921-20250122194934-cilzho3.png)
+![屏幕截图 2025-01-22 194921](assets/%E5%B1%8F%E5%B9%95%E6%88%AA%E5%9B%BE%202025-01-22%20194921-20250122194934-cilzho3.webp)
 
 **JWT令牌**
 
-```undefined
+```java
 @PostMapping("/login")
     public Result<String> login(@Pattern(regexp = "^\\S{5,16}$") String username,@Pattern(regexp = "^\\S{5,16}$") String password){
          User loginUser = userService.findByUserName(username);
@@ -764,7 +764,7 @@ Day 5
 
 ![屏幕截图 2025-01-24 183854](assets/屏幕截图%202025-01-24%20183854-20250124184256-4io6bxs.png)
 
-```cppbool
+```cpp
 package itheima.controller;
 
 import itheima.pojo.Category;
@@ -817,7 +817,7 @@ public class CategoryController {
 
 #### Controller层
 
-```cppbool
+```cpp
 package itheima.service;
 
 import itheima.pojo.Category;
@@ -843,7 +843,7 @@ public interface CategoryService {
 
 ```
 
-```cppbool
+```cpp
 package itheima.service.impl;
 
 import itheima.mapper.CategoryMapper;
@@ -904,7 +904,7 @@ public class CategoryServiceImpl implements CategoryService {
 
 #### Service层
 
-```cppbool
+```cpp
 package itheima.mapper;
 
 import itheima.pojo.Category;

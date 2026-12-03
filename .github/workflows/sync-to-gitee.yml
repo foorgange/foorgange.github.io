@@ -4,6 +4,9 @@ on:
     branches: ["**"]
     tags: ["**"]
   workflow_dispatch:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -16,6 +19,8 @@ jobs:
       - name: Fetch all GitHub refs
         run: |
           git fetch origin "+refs/heads/*:refs/remotes/origin/*" "+refs/tags/*:refs/tags/*" --prune
+          git symbolic-ref --delete refs/remotes/origin/HEAD || true
+          git update-ref -d refs/remotes/origin/gh-pages || true
       - name: Push all branches and tags to Gitee
         env:
           GITEE_USERNAME: ${{ secrets.GITEE_USERNAME }}

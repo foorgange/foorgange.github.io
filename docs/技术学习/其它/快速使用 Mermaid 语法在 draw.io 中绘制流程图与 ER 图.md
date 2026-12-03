@@ -9,7 +9,7 @@
 
 ## 什么是 Mermaid？
 
-[Mermaid]() 是一个基于文本的图形绘制工具，支持流程图、时序图、甘特图、ER 图等多种类型，语法简洁，适合开发者和技术写作者使用。
+[Mermaid](https://mermaid.js.org/) 是一个基于文本的图形绘制工具，支持流程图、时序图、甘特图、ER 图等多种类型，语法简洁，适合开发者和技术写作者使用。
 
 示例流程图语法如下：
 
@@ -43,7 +43,7 @@ graph TD
 
 draw.io 的官方站点已经支持导入 Mermaid，访问：
 
- [https://app.diagrams.net/]()
+[draw.io](https://app.diagrams.net/)
 
 > 建议使用 Chrome 浏览器，体验更稳定。
 

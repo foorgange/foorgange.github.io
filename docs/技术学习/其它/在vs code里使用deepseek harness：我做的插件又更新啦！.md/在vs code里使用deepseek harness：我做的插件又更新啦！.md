@@ -1,6 +1,6 @@
 # 在vs code里使用deepseek harness:我做的插件又更新啦！
 
-![在这里插入图片描述](assets/fa885d9db97f4a71a9cd62a80ffb678a.png)
+![在这里插入图片描述](assets/fa885d9db97f4a71a9cd62a80ffb678a.webp)
 
 
 (补一下：原本用的名字和黑鲸鱼svg图标确实太容易和其他插件搞混导致很难找，所以换成新的比较有差异化的了)
@@ -13,11 +13,11 @@
 
 （ps:虽然最开始是fork的上游仓库，但是到现在两个仓库已经有100多个提交不一样了，所以可以完全看作两个体验不一样的插件）
 
-![可以侧边栏打开](assets/7badd80251bb42a38e5303eea48491aa.png)
+![可以侧边栏打开](assets/7badd80251bb42a38e5303eea48491aa.webp)
 
 建立新会话时，如果不指定，插件会默认把当前vs code打开的项目文件当中工作区，当然，也可以手动指定工作区。
 
-![也可以进行像网页端类似布局的体验](assets/06bbd52fa06d43eaaed6811556f00291.png)
+![也可以进行像网页端类似布局的体验](assets/06bbd52fa06d43eaaed6811556f00291.webp)
 
 这部分布局主要参考的claude code for vs code插件,之前dsh出之前我都是用这个。
 
@@ -33,7 +33,7 @@
 
 
 
-![能够调用的skill一览](assets/9654017dbf3249ca8807c2b8c97eb2b4.png)
+![能够调用的skill一览](assets/9654017dbf3249ca8807c2b8c97eb2b4.webp)
 
 然后设置里的这些内容主要是为了可视化使用起来更方便吧。
 

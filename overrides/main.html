@@ -1,10 +1,8 @@
 {% extends "base.html" %}
 
 {% block extrahead %}
-  <!-- 性能优化：预连接外部 CDN（MathJax / 字体 / 统计），仅加速握手，不改变任何渲染 -->
-  <link rel="preconnect" href="https://cdn.jsdelivr.net">
-  <link rel="dns-prefetch" href="https://gcore.jsdelivr.net">
-  <link rel="dns-prefetch" href="https://cn.vercount.one">
+  <!-- 预连接实际使用的统计服务；已移除不再使用的 gcore.jsdelivr.net -->
+  <link rel="preconnect" href="https://cn.vercount.one">
 {% endblock %}
 
 {% block hero %}
@@ -26,20 +24,27 @@
       const playPauseButton_global = document.getElementById('play-pause-button-global');
       const vinylDiskRotator_global = document.getElementById('vinyl-disk-rotator-global');
       
+      // localStorage 在隐私模式或受限策略下可能抛错，统一安全访问
+      const safeStorage = {
+        getItem(key) {
+          try { return window.localStorage.getItem(key); } catch (e) { return null; }
+        },
+        setItem(key, value) {
+          try { window.localStorage.setItem(key, value); } catch (e) { /* 无法持久化时忽略 */ }
+        }
+      };
+
       // 从localStorage获取音频播放状态
-      const isPlaying = localStorage.getItem('audio_playing') === 'true';
+      const isPlaying = safeStorage.getItem('audio_playing') === 'true';
 
       // 播放进度持久化：换页时记住进度，下一页续播（原先每换一页都从 0 重新开始）
       const AUDIO_POS_KEY = 'audio_position';
-      let resumeTarget = 0;
-      try { resumeTarget = parseFloat(localStorage.getItem(AUDIO_POS_KEY) || '0') || 0; } catch (e) {}
+      const resumeTarget = parseFloat(safeStorage.getItem(AUDIO_POS_KEY) || '0') || 0;
       let lastSavedAt = 0;
       function savePosition() {
-        try {
-          const t = audio_global ? audio_global.currentTime : 0;
-          // 关键：进度为 0 时不写入 —— 播放起步的首帧 timeupdate 里 currentTime≈0，会把手上的有效进度冲掉
-          if (isFinite(t) && t > 0) localStorage.setItem(AUDIO_POS_KEY, String(t));
-        } catch (e) { /* 隐私模式等场景忽略 */ }
+        const t = audio_global ? audio_global.currentTime : 0;
+        // 关键：进度为 0 时不写入 —— 播放起步的首帧 timeupdate 里 currentTime≈0，会把手上的有效进度冲掉
+        if (isFinite(t) && t > 0) safeStorage.setItem(AUDIO_POS_KEY, String(t));
       }
       
       if (playPauseButton_global && audio_global && vinylDiskRotator_global) {
@@ -49,14 +54,14 @@
               playPauseButton_global.classList.remove('paused');
               playPauseButton_global.classList.add('playing');
               vinylDiskRotator_global.style.animationPlayState = 'running';
-              localStorage.setItem('audio_playing', 'true');
+              safeStorage.setItem('audio_playing', 'true');
             }).catch(error => console.error("Error playing global audio:", error));
           } else {
             audio_global.pause();
             playPauseButton_global.classList.remove('playing');
             playPauseButton_global.classList.add('paused');
             vinylDiskRotator_global.style.animationPlayState = 'paused';
-            localStorage.setItem('audio_playing', 'false');
+            safeStorage.setItem('audio_playing', 'false');
           }
         });
         
@@ -65,8 +70,8 @@
           playPauseButton_global.classList.add('paused');
           vinylDiskRotator_global.style.animationPlayState = 'paused';
           audio_global.currentTime = 0;
-          localStorage.setItem('audio_playing', 'false');
-          try { localStorage.setItem(AUDIO_POS_KEY, '0'); } catch (e) {} // 播完清掉进度，下次从头开始
+          safeStorage.setItem('audio_playing', 'false');
+          safeStorage.setItem(AUDIO_POS_KEY, '0'); // 播完清掉进度，下次从头开始
         });
 
         // 播放中每秒记录一次进度；离开页面时再补一次
@@ -100,7 +105,7 @@
             playPauseButton_global.classList.remove('playing');
             playPauseButton_global.classList.add('paused');
             vinylDiskRotator_global.style.animationPlayState = 'paused';
-            localStorage.setItem('audio_playing', 'false');
+            safeStorage.setItem('audio_playing', 'false');
           }
         });
         
@@ -108,7 +113,7 @@
           playPauseButton_global.classList.remove('paused');
           playPauseButton_global.classList.add('playing');
           vinylDiskRotator_global.style.animationPlayState = 'running';
-          localStorage.setItem('audio_playing', 'true');
+          safeStorage.setItem('audio_playing', 'true');
         });
         
         // 根据保存的状态决定是否自动播放，并从上次的进度续播
@@ -126,7 +131,7 @@
             playPauseButton_global.classList.remove('playing');
             playPauseButton_global.classList.add('paused');
             vinylDiskRotator_global.style.animationPlayState = 'paused';
-            localStorage.setItem('audio_playing', 'false');
+            safeStorage.setItem('audio_playing', 'false');
           });
         }
       }
@@ -187,12 +192,4 @@
       }, { passive: true, capture: true }); // capture: 页面内层滚动容器（如首页 body）的滚动也能捕获
     })();
   </script>
-{% endblock %}
-
-{# 在页面主要内容之后，页脚之前插入评论区 #}
-{% block content_footer %}
-  {{ super() }} {# 保留主题原有的 content_footer 内容 #}
-  {% if page and page.meta and page.meta.comments %}
-    {% include "partials/comment.html" %}
-  {% endif %}
 {% endblock %}

@@ -76,6 +76,18 @@ theme:
   static_templates:
     - 404.html                         # 指定自定义 404 错误页面的 HTML 文件名 (应放置在 custom_dir 或主题的默认位置)
 
+# 将导航、内部链接和锚点问题升级为警告，供 strict 构建拦截
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: warn
+  links:
+    not_found: warn
+    absolute_links: warn
+    unrecognized_links: warn
+    anchors: warn
+
 # MkDocs 插件配置
 plugins:
   - callouts                         # 启用 callouts 插件 (类似于 admonition，但可能有不同样式或功能)
