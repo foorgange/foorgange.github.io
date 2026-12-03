@@ -1,6 +1,6 @@
-# foorgange.github.io
+<h1 align="center">foorgange.github.io</h1>
 
-基于 MkDocs 与 Material 主题的个人网站，收录技术学习、文学作品和学习总结。
+<p align="center">基于 MkDocs 与 Material 主题的个人网站，收录技术学习、文学作品和学习总结。</p>
 
 <p align="center">
   <a href="requirements.txt"><img src="https://img.shields.io/badge/MkDocs-%3E%3D1.5.0-526CFE?style=flat-square&logo=markdown&logoColor=white" alt="MkDocs 1.5.0 及以上"></a>
