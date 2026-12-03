@@ -401,90 +401,6 @@ body.homepage .md-main {
   50% { opacity: 0; }
 }
 
-/* Vinyl Player Styles */
-.vinyl-player-instance {
-  position: fixed;
-  bottom: 80px; /* 稍微往上一点 */
-  right: 30px; /* 右下角：页脚版权文字与社交图标都在左侧，右侧无文字遮挡 */
-  width: 90px; /* 稍微大一点 */
-  height: 90px; /* 稍微大一点 */
-  z-index: 1000;
-}
-
-.vinyl-disk {
-  width: 70px; /* 相应增大 */
-  height: 70px; /* 相应增大 */
-  border-radius: 50%;
-  background-size: cover;
-  background-position: center;
-  border: 2px solid white;
-  box-shadow: 0 0 10px rgba(0,0,0,0.5);
-  animation: spin 10s linear infinite;
-  animation-play-state: paused;
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  z-index: 1000;
-}
-
-#vinyl-disk-rotator-global {
-  background-image: url("../img/Cherish.jpg");
-}
-
-@keyframes spin {
-  from { transform: rotate(0deg); }
-  to { transform: rotate(360deg); }
-}
-
-.play-pause-btn {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 30px; /* Adjusted from 40px */
-  height: 30px; /* Adjusted from 40px */
-  background-color: rgba(0,0,0,0.7);
-  border-radius: 50%;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 2px solid white;
-  box-sizing: border-box;
-  z-index: 1001; /* 提高层级，确保可点击 */
-  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
-  transition: all 0.3s ease;
-}
-
-.play-pause-btn:hover {
-  background-color: rgba(0, 0, 0, 0.9);
-  transform: translate(-50%, -50%) scale(1.1);
-  box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
-}
-
-.play-pause-btn::before {
-  content: "";
-  display: inline-block;
-  color: white;
-  font-size: 14px; /* Adjusted from 18px */
-}
-
-.play-pause-btn.paused::before {
-  content: "\25BA"; /* Play icon (►) */
-  margin-left: 2px; /* 播放图标居中调整 */
-}
-
-.play-pause-btn.playing::before {
-  content: "\2016\2016"; /* Pause icon using em dashes for better centering */
-  letter-spacing: 1px; /* 暂停图标间距调整 */
-  font-weight: bold;
-}
-
-/* Hide the actual audio element */
-#custom-background-audio-global, #custom-background-audio-home, #custom-background-audio-about, #custom-background-audio-tech, #custom-background-audio-lit, #custom-background-audio-summary {
-  display: none;
-}
-
 /* Sakura Canvas Styling */
 #canvas_sakura {
   display: none; 
@@ -543,47 +459,12 @@ body.homepage #canvas_sakura {
     letter-spacing: 0.02em !important;
   }
 
-  /* 4. 黑胶播放器：镜像到右下角（页脚文字与社交图标都在左侧，右侧无遮挡），
-        并避让 iPhone 底部安全区、点击热区扩大到约 48px */
-  .vinyl-player-instance {
-    right: 12px;
-    bottom: calc(56px + env(safe-area-inset-bottom, 0px));
-    width: 76px;
-    height: 76px;
-  }
-  .vinyl-disk {
-    width: 58px;
-    height: 58px;
-    top: 9px;
-    left: 9px;
-  }
-  .play-pause-btn {
-    width: 34px;
-    height: 34px;
-  }
-  .play-pause-btn::after {
-    content: "";
-    position: absolute;
-    inset: -7px;
-  }
-
-  /* 5. 播放器滚动淡出（配合 main.html 注入的 player-scrolling 类）：
-        长文页滚动时不再压住正文，停止滚动 0.7s 后自动淡回，保持可点击 */
-  .vinyl-player-instance {
-    transition: opacity 0.25s ease, transform 0.25s ease;
-  }
-  .vinyl-player-instance.player-scrolling {
-    opacity: 0;
-    transform: translateY(10px);
-    pointer-events: none;
-  }
-
-  /* 6. 栏目索引页 / About：标题与下方的居中引言统一居中，消除"左标题 + 中引言"的割裂感 */
+  /* 4. 栏目索引页 / About：标题与下方的居中引言统一居中，消除"左标题 + 中引言"的割裂感 */
   body.section-index .md-content__inner > h1 {
     text-align: center;
   }
 
-  /* 7. 引言块：正文里内联的 32px 大引言在窄屏过大，且尾部 <br><br> 会撑出一个大片空白的空盒子 */
+  /* 5. 引言块：正文里内联的 32px 大引言在窄屏过大，且尾部 <br><br> 会撑出一个大片空白的空盒子 */
   .md-typeset .admonition div[align="center"],
   .md-typeset details div[align="center"] {
     font-size: 1.35rem !important; /* 覆盖内联 style="font-size:32px" */
